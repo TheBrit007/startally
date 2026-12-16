@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://vast-darkgray-dinosaur-06.hostingersite.com/sitemap.xml
+Sitemap: https://sailstarcounter.com/sitemap.xml

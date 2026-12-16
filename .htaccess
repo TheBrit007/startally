@@ -2,6 +2,19 @@
 AddType application/manifest+json .webmanifest
 AddType text/javascript .js
 
+# One address: https://sailstarcounter.com/. The www name, the old temporary Hostinger name and plain
+# http all redirect there (301), keeping the path and any ?s= share link.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_HOST} ^www\.sailstarcounter\.com$ [NC,OR]
+  RewriteCond %{HTTP_HOST} ^vast-darkgray-dinosaur-06\.hostingersite\.com$ [NC]
+  RewriteRule ^ https://sailstarcounter.com%{REQUEST_URI} [R=301,L]
+  RewriteCond %{HTTP_HOST} ^sailstarcounter\.com$ [NC]
+  RewriteCond %{HTTPS} off
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^ https://sailstarcounter.com%{REQUEST_URI} [R=301,L]
+</IfModule>
+
 # Pages, code, styles and the manifest are rechecked on every visit so new prices show at once.
 # (The service worker still keeps an offline copy.) Icons may be cached.
 <IfModule mod_headers.c>

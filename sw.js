@@ -1,6 +1,6 @@
 // Offline support for the StarTally web app. VERSION and FILES are filled in by tools/build_web.mjs,
 // so the cache name changes whenever any file changes.
-const VERSION = 'startally-web-afac4adfb115';
+const VERSION = 'startally-web-1f5f3d8731f5';
 const FILES = [
   "./",
   "fonts/OFL-Inter.txt",
