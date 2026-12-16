@@ -1,5 +1,5 @@
 // "Download summary card": a 1200x630 PNG drawn on a canvas in the browser. Nothing is uploaded.
-// Bright style matching the web app: daylight background, a tier-skinned "StarTally card" on the left
+// Bright style matching the web app: daylight background, a tier-skinned "Sail Star Counter card" on the left
 // (same skins as the page's summary card) and a cruise-by-cruise list on the right.
 // The badge is drawn with canvas paths (an original design, not Carnival artwork).
 const W = 1200;
@@ -113,7 +113,7 @@ function loyaltyCard(ctx, plan, x, y, w, h) {
 
   const px = x + 32;
   ctx.fillStyle = k.sub; ctx.font = `800 15px ${HEAD}`;
-  ctx.fillText('STARTALLY CARD', px, y + 46);
+  ctx.fillText('STAR COUNTER CARD', px, y + 46);
   ctx.font = `800 15px ${HEAD}`;
   const tw = ctx.measureText(tier.toUpperCase()).width + 32;
   pill(ctx, x + w - 32 - tw, y + 24, tier.toUpperCase(), { ink: k.ink, border: k.ink, font: `800 15px ${HEAD}`, padX: 16, h: 34 });
@@ -186,7 +186,7 @@ export function drawSummary(plan, state, canvas = document.createElement('canvas
   ctx.fillStyle = RED; ctx.fillRect(0, 0, W, 8);
 
   ctx.textBaseline = 'alphabetic';
-  ctx.fillStyle = NAVY; ctx.font = `800 30px ${HEAD}`; ctx.fillText('StarTally', 56, 66);
+  ctx.fillStyle = NAVY; ctx.font = `800 30px ${HEAD}`; ctx.fillText('Sail Star Counter', 56, 66);
   ctx.fillStyle = TURQ; ctx.font = `800 14px ${HEAD}`;
   ctx.fillText(`CARNIVAL REWARDS PLAN · ${longDate(plan.window.start).toUpperCase()} – ${longDate(plan.window.end).toUpperCase()}`, 56, 94);
 
@@ -246,7 +246,7 @@ export function drawSummary(plan, state, canvas = document.createElement('canvas
   });
 
   ctx.fillStyle = MUTE; ctx.font = `500 14px ${BODY}`;
-  ctx.fillText(`Unofficial estimate from StarTally, ${location.host}. Not affiliated with Carnival Cruise Line. Posted totals may differ.`, 56, H - 50);
+  ctx.fillText(`Unofficial estimate from Sail Star Counter, ${location.host}. Not affiliated with Carnival Cruise Line. Posted totals may differ.`, 56, H - 50);
   return canvas;
 }
 
@@ -267,7 +267,7 @@ export async function downloadSummaryCard(plan, state) {
       if (!blob) { reject(new Error('no image')); return; }
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = `startally-${plan.tier.current.name.toLowerCase()}-${plan.starsTotal}-stars.png`;
+      a.download = `sailstarcounter-${plan.tier.current.name.toLowerCase()}-${plan.starsTotal}-stars.png`;
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(a.href), 4000);
       resolve();

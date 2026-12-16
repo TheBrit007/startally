@@ -1,4 +1,4 @@
-/* StarTally web: a bright, sunlit cruise-planner look. Light only (no dark mode).
+/* Sail Star Counter web: a bright, sunlit cruise-planner look. Light only (no dark mode).
    Palette: daylight canvas #F4F6F9, white cards, crimson #E31837 for actions, maritime navy #003B70 for
    headings and numbers, Caribbean turquoise #00A3E0 for ocean accents. Inspired by cruise-line apps but an
    original design: no Carnival logos, funnel or card artwork, and the page says it is unofficial.
@@ -233,7 +233,7 @@ td:first-child,th:first-child{text-align:left}
 tr.no td{color:var(--mute)}
 td small{font-size:.74rem}
 
-/* ---------- summary: the StarTally loyalty card ---------- */
+/* ---------- summary: the Sail Star Counter loyalty card ---------- */
 .dash{position:sticky;top:16px;min-width:0}
 .dashin{display:flex;flex-direction:column;gap:16px;max-height:calc(100vh - 32px);overflow:auto;scrollbar-width:thin;padding:2px 2px 6px}
 .dashin>*{flex-shrink:0}
@@ -429,3 +429,11 @@ dl .tot{border-top:1px solid var(--line);padding-top:5px;margin-top:2px;color:va
 @media (max-width:767px){.fd{padding:20px 16px 16px}.fd-tab td:nth-child(3){font-size:.8rem}.fd-foot .btn{flex:1}}
 .toast .btn{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.7);box-shadow:none;padding:4px 14px;font-size:.84rem}
 .toast .btn:hover{background:rgba(255,255,255,.14)}
+
+.hero-folio{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:20px 0 4px}
+.hero-folio span{font-size:.86rem;color:var(--mute);max-width:34em}
+.btn .ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;margin-right:6px;vertical-align:-4px;flex:none}
+.ph-acts{margin-left:auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.ph-acts .startover{margin-left:0}
+.tc-folio{border:1.5px dashed #E31837;background:#FFF7F8}
+.ph .btn .ico{width:18px;height:18px;padding:0;border-radius:0;background:none;color:currentColor}

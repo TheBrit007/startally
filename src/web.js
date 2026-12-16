@@ -1,4 +1,4 @@
-// StarTally web app: trip and spend builder on the left, live dashboard on the right.
+// Sail Star Counter web app: trip and spend builder on the left, live dashboard on the right.
 // All Carnival rules come from the shared config and calculator (www/src), the same ones the
 // Android app uses. This file only handles the page.
 import { CONFIG, purchaseItem, soldOnShip } from '../shared/config.js';
@@ -23,7 +23,7 @@ const longDate = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US
 const TODAY = new Date().toISOString().slice(0, 10);
 const WIN = windowFor(TODAY) || windowFor(CONFIG.windows.firstStart);
 const GRATUITY_PER_DAY = 16; // Carnival's standard-cabin daily gratuity per guest, for the quick-add pill only.
-const SCENARIO_KEY = 'startally.web.scenario.v1';
+const SCENARIO_KEY = 'startally.web.scenario.v1'; // old name kept so saved plans survive the rename
 const store = (() => { try { return window.localStorage; } catch { return null; } })();
 
 // ---------- state ----------
@@ -272,7 +272,7 @@ function renderEditor() {
     <label class="fld shipfld"><span>Ship</span><select data-k="ship">${shipOptions(t.ship)}</select></label>
     ${rangeField('Nights', 'days', { min: 1, max: 30, money: false, short: true })}
   </div>
-  <div class="tc-folio"><span><b>Already sailed?</b> Fill this in from your final folio (the Sail &amp; Sign statement PDF).</span><button class="btn outline sm" type="button" data-folio>Read folio PDF</button></div>
+  <div class="tc-folio"><span><b>Already sailed?</b> Upload your final folio (the Sail &amp; Sign statement PDF) and this cruise fills itself in.</span><button class="btn red sm" type="button" data-folio>Upload folio PDF</button></div>
 </div>
 ${inWindow ? '' : `<p class="note warn">This cruise sails after ${longDate(WIN.end)}, so its Stars count toward the next window, not this one. Its Points still count.</p>`}
 ${sec('Cruise fare and cabin', 'Earns 3×, split by cabin', `

@@ -131,7 +131,7 @@ export function encodeState(state, opts) {
   return toB64url(JSON.stringify(compactState(state, opts)));
 }
 
-/** Read a ?s= value. Returns { state, hasAccount } or null if it is not a valid StarTally link. */
+/** Read a ?s= value. Returns { state, hasAccount } or null if it is not a valid Sail Star Counter link. */
 export function decodeState(param) {
   if (!param || typeof param !== 'string' || param.length > 20000) return null;
   try { return expandState(JSON.parse(fromB64url(param))); } catch { return null; }
