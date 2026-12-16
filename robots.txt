@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vast-darkgray-dinosaur-06.hostingersite.com/sitemap.xml

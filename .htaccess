@@ -1,0 +1,11 @@
+# For Apache/LiteSpeed hosts (Hostinger). Ignored by GitHub Pages and the Android app.
+AddType application/manifest+json .webmanifest
+AddType text/javascript .js
+
+# Pages, code, styles and the manifest are rechecked on every visit so new prices show at once.
+# (The service worker still keeps an offline copy.) Icons may be cached.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|js|css|webmanifest|xml|txt)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>

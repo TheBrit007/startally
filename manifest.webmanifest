@@ -1,0 +1,17 @@
+{
+  "name": "StarTally: Carnival Rewards planner (unofficial)",
+  "short_name": "StarTally",
+  "description": "Unofficial Carnival Rewards Stars and Points planner. Not affiliated with Carnival Cruise Line.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f2233",
+  "theme_color": "#0b5c73",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
