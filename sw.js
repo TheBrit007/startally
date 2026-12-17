@@ -1,6 +1,6 @@
 // Offline support for the Sail Star Counter web app. VERSION and FILES are filled in by tools/build_web.mjs,
 // so the cache name changes whenever any file changes.
-const VERSION = 'startally-web-771f134b3bd7';
+const VERSION = 'startally-web-1d84083399f7';
 const FILES = [
   "./",
   "brand/apple-touch-icon.png",

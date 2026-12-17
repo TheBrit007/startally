@@ -251,6 +251,7 @@ function drawer(name, title, hint, filled, body) {
 $('folioDlg').addEventListener('close', () => { if ($('folioDlg').returnValue === 'apply' && folio) applyFolio(); folio = null; });
 document.addEventListener('toggle', (e) => { const d = e.target; if (d.dataset?.drawer) drawerOpen[d.dataset.drawer] = d.open; }, true);
 
+const PRICE_NOTE = '<p class="note pricenote" role="note"><b>Check the prices.</b> Amounts start at typical prices, but Carnival\'s prices vary by ship, length of cruise, sailing date and when you buy. Change each amount to what you actually paid or were quoted.</p>';
 function sec(title, earn, body) {
   const tag = earn === 'no' ? '<span class="earn no">Earns 0×</span>' : earn ? `<span class="earn">${esc(earn)}</span>` : '';
   return `<section class="sec"><h3>${esc(title)} ${tag}</h3>${body}</section>`;
@@ -291,8 +292,8 @@ ${drawer('credits', 'Paid with credits, or a special fare?', 'Credits, Points an
 ${sec('Gratuities and protection', 'Earns 3×, yours alone', `
 <div class="fields">${rangeField('Gratuities for you', 'gratuities', { max: 1500, help: `Prepaid or onboard. About $${GRATUITY_PER_DAY} a day per guest in standard cabins. Gratuities earn, unlike taxes.` })}</div>
 <div class="fields two" style="margin-top:14px">${boxField('Carnival Vacation Protection', 'protection', { help: "Carnival's own plan earns. Other insurance goes under taxes and fees." })}${boxField('Transfers booked through Carnival', 'transfers')}</div>`)}
-${sec('Pre-cruise purchases', 'Earns 3×', `${pills()}<div class="plist" data-when="pre">${linesHtml('pre')}</div>`)}
-${sec('Onboard Sail & Sign charges', 'Earns 3×', `<div class="plist" data-when="onboard">${linesHtml('onboard')}</div>
+${sec('Pre-cruise purchases', 'Earns 3×', `${PRICE_NOTE}${pills()}<div class="plist" data-when="pre">${linesHtml('pre')}</div>`)}
+${sec('Onboard Sail & Sign charges', 'Earns 3×', `<p class="note pricenote" role="note"><b>Check the prices.</b> Onboard prices vary by ship and sailing too. Change each amount to what you paid or what your folio shows.</p><div class="plist" data-when="onboard">${linesHtml('onboard')}</div>
 <div class="fields" style="margin-top:12px">${rangeField('Other onboard charges on your folio', 'onboard', { max: 5000, step: 10, help: 'Anything not itemised above. Leave out casino charges, medical and donations.' })}</div>
 ${t.onboardSC || t.folioNoEarn ? `<p class="note folionote">Also from your folio: ${[t.onboardSC && `${usd2(t.onboardSC)} of service charge inside the prices (${S.settings.countServiceCharge ? 'counted' : 'not counted while the setting is off'})`, t.folioNoEarn && `${usd2(t.folioNoEarn)} of casino and other charges that do not earn`].filter(Boolean).join(', and ')}. <button class="btn link" type="button" data-trip="clearfolio">Clear</button></p>` : ''}
 ${drawer('obc', 'Paid with onboard credit or Points?', 'Those parts earn nothing', !!(t.onboardCredit || t.onboardPointsPaid), `

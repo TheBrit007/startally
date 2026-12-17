@@ -620,3 +620,5 @@ body{background:var(--bg)}
 .brand strong i{font-style:normal;font-weight:400;color:#33414f}
 .brand-wave{display:block;width:152px;height:7px;margin:2px 0 3px;fill:none;stroke:#00A3E0;stroke-width:2.6;stroke-linecap:round}
 .foot-in .brand-wave{width:122px}
+.note.pricenote{margin:0 0 14px;padding:10px 12px;border-left:3px solid #E0A100;background:#FFF8E6;border-radius:0 6px 6px 0;color:#4a3b12;font-size:.88rem;line-height:1.45}
+.note.pricenote b{color:#3a2c00}
