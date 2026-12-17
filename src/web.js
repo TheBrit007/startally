@@ -9,6 +9,7 @@ import { decodeState, encodeState, normalizeState, normalizeTrip } from './share
 import { downloadSummaryCard } from './summary.js';
 import { matchShip, pageLines, parseFolio, summarizeFolio, tidyName } from './folio.js';
 import { initAccount } from './account.js';
+import { pageView, track } from './stats.js';
 
 const $ = (id) => document.getElementById(id);
 const fmt = (x) => Math.round(x).toLocaleString('en-US');
@@ -46,6 +47,7 @@ function boot() {
   const linked = decodeState(new URLSearchParams(location.search).get('s'));
   if (linked) {
     S = linked.state;
+    track('shared_open');
     if (linked.hasAccount) viewingShared = true;
     else S.account = account;
   } else {
@@ -526,14 +528,17 @@ async function importFolio(file) {
   let lines;
   try { lines = await readFolioLines(file); } catch (e) {
     console.warn('Folio not read:', e?.name, e?.message);
+    track('folio_fail');
     toast(e?.name === 'PasswordException' ? 'That PDF is password protected. Save a copy without a password and try again.' : 'That file could not be read as a PDF.');
     return;
   }
   const parsed = parseFolio(lines);
   if (!parsed.rows.length) {
+    track('folio_fail');
     toast(lines.length ? 'No charges found. Is this a Carnival final folio (Sail & Sign statement)?' : 'No text found. A scan or photo of a folio cannot be read: use the PDF Carnival sends.');
     return;
   }
+  track('folio_read');
   folio = { parsed, pick: new Set(parsed.guests.filter((g) => g.responsible).map((g) => g.folio)), target: 'auto' };
   renderFolio();
   $('folioDlg').showModal();
@@ -603,6 +608,7 @@ function renderFolio() {
 }
 
 function applyFolio() {
+  track('folio_applied');
   const { parsed, pick, summary: s } = folio;
   const before = { trips: JSON.parse(JSON.stringify(S.trips)), sel };
   if (folio.target === 'new' && S.trips.length < WEB.maxTrips) {
@@ -662,6 +668,7 @@ document.addEventListener('click', (e) => {
       t.guestsTotal = prev?.guestsTotal || 2;
       t.ship = prev?.ship || '';
       S.trips.push(t);
+      track('cruise_added');
       sel = S.trips.length - 1;
     } else sel = Number(el.dataset.tab);
     filters.pre = ''; filters.onboard = '';
@@ -728,17 +735,19 @@ async function copyLink() {
     try { ok = document.execCommand('copy'); } catch { ok = false; }
     ta.remove();
   }
+  track('share_link');
   toast(ok ? 'Link copied. Paste it into Cruise Critic, Reddit or Facebook.' : 'Could not copy. The link is in your address bar.');
 }
 $('shareBtn').addEventListener('click', copyLink);
 $('shareBtnTop').addEventListener('click', copyLink);
 const card = async () => {
-  try { await downloadSummaryCard(plan, S, tierBadge); toast('Summary card downloaded.'); } catch { toast('Could not make the picture in this browser.'); }
+  try { await downloadSummaryCard(plan, S, tierBadge); track('summary_card'); toast('Summary card downloaded.'); } catch { toast('Could not make the picture in this browser.'); }
 };
 $('cardBtn').addEventListener('click', card);
 $('cardBtnTop').addEventListener('click', card);
 
 $('startOver').addEventListener('click', () => {
+  track('start_over');
   const before = { trips: S.trips, sel };
   S.trips = [normalizeTrip({}, 1)];
   sel = 0;
@@ -780,7 +789,7 @@ $('installApp').addEventListener('click', async () => {
   await installPrompt.userChoice.catch(() => null);
   installPrompt = null; $('installApp').hidden = true;
 });
-window.addEventListener('appinstalled', () => { $('installApp').hidden = true; });
+window.addEventListener('appinstalled', () => { $('installApp').hidden = true; track('install'); });
 
 // ---------- start ----------
 // Gauge labels at each tier threshold.
@@ -821,3 +830,5 @@ acct = initAccount({
   },
   toast,
 });
+
+pageView();

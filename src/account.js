@@ -9,6 +9,7 @@ const API = '/api/account.php';
 const MIN_PASSWORD = 10;
 const SYNCED_KEY = 'sailstarcounter.synced';
 
+let isAdmin = false; // set from the server's reply; only unlocks a link, the server checks every request
 async function api(action, body = {}) {
   let res;
   try {
@@ -23,6 +24,7 @@ async function api(action, body = {}) {
   let data = {};
   try { data = await res.json(); } catch { /* not JSON: a proxy or challenge page */ }
   if (!res.ok) throw Object.assign(new Error(data.error || `The server said ${res.status}. Try again in a minute.`), { status: res.status, data });
+  if (data && typeof data.username === 'string') isAdmin = data.admin === true;
   return data;
 }
 
@@ -136,7 +138,7 @@ export function initAccount(hooks) {
     label();
   }
   async function signedOut(msg) {
-    A.user = ''; A.key = null; A.ver = 0; A.history = [];
+    A.user = ''; A.key = null; A.ver = 0; A.history = []; isAdmin = false;
     await dropKey();
     label();
     if (msg) hooks.toast(msg);
@@ -213,6 +215,7 @@ export function initAccount(hooks) {
         return `
         <h2>${esc(A.user)}</h2>
         <p class="amute">${esc(A.status || 'Saved')} · encrypted with AES-256 before it leaves this device.</p>
+        ${isAdmin ? '<p class="aadmin"><a class="btn outline sm" href="admin.html">Open the admin dashboard</a></p>' : ''}
         <h3>My cruises</h3>
         ${rows ? `<table class="alog"><thead><tr><th>Cruise</th><th class="num">Stars</th><th></th></tr></thead><tbody>${rows}</tbody>
           <tfoot><tr><td>${A.history.length} cruise${A.history.length === 1 ? '' : 's'} logged</td><td class="num">${fmt(total)}</td><td></td></tr></tfoot></table>`

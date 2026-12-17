@@ -27,7 +27,7 @@ p,li{color:var(--ink)}.mute{color:var(--mute)}a{color:var(--sea)}
 <h2>What happens to your numbers</h2>
 <ul>
 <li>The amounts you enter (fares, spending, casino points, days sailed, card spending) are calculated on your device and are never sent to us or anyone else.</li>
-<li>There are no analytics, no advertising, no tracking cookies and no crash reporting. Accounts are optional and only on the website (see below).</li>
+<li>There is no advertising, no tracking cookies and no crash reporting. The website keeps anonymous visit counts (see below); the Android app keeps none. Accounts are optional and only on the website.</li>
 <li>Your account figures (Stars this window, Points balance, days sailed) and your planned cruises are saved in your browser's or app's own storage on your device, so you don't have to enter them again. "Forget saved figures" deletes them, as does clearing your browser's site data or uninstalling the app.</li>
 <li>Neither ever asks for your Carnival password and never signs in to Carnival for you.</li>
 </ul>
@@ -40,13 +40,21 @@ p,li{color:var(--ink)}.mute{color:var(--mute)}a{color:var(--sea)}
 <li>"Upload folio PDF" reads your Carnival final folio inside your browser. The file is not uploaded or kept, and guest names on it are only shown to you while you choose whose charges are yours; only the dollar amounts are saved in your plan.</li>
 </ul>
 
+<h2>Anonymous visit counts (website only)</h2>
+<ul>
+<li>To see how the site is used, the website adds one to a few daily totals when a page loads: which page, the name of the website you came from (for example google.com, not the full address), whether the screen is phone, tablet or computer size, and whether you're using the installed app.</li>
+<li>It also counts when features are used, such as reading a folio, copying a share link or adding a cruise. Only the fact that it happened is counted, never what you entered, the amounts or the folio's contents.</li>
+<li>No cookie, IP address, device ID or account is stored with these counts, so they can't be linked to you or combined into a profile. A visit is counted once per browser tab using your browser's temporary session storage, which never leaves your device.</li>
+<li>If your browser sends Global Privacy Control, nothing is counted. The counts are kept on our server and are not shared with anyone.</li>
+</ul>
+
 <h2>Optional accounts (website only)</h2>
 <ul>
 <li>You can use everything without an account. If you make one, you choose a username and password. We do not ask for an email address, a real name or any Carnival details.</li>
 <li>Before your plan and your "My cruises" log leave your browser, they are encrypted with AES-256-GCM using a key made from your password (PBKDF2-SHA256, 600,000 rounds). Our server stores only that encrypted copy, so neither we nor our host can read your cruises, amounts or notes.</li>
 <li>Your password is never sent to us. Your browser sends a separate key derived from it, which we store only as an Argon2id hash. Connections use HTTPS.</li>
 <li>When you sign up you get a recovery code. Because we cannot read your data, we cannot reset your password: only the recovery code can. If you lose both, the account cannot be recovered.</li>
-<li>We store: your username, the hashes described above, your encrypted data, and when it was created and last saved. Signing in sets one cookie that keeps you signed in for up to 30 days. Failed sign-in attempts are counted briefly to block password guessing.</li>
+<li>We store: your username, the hashes described above, your encrypted data, and when it was created and last saved. Signing in sets one cookie that keeps you signed in for up to 30 days. Failed sign-in attempts are counted briefly to block password guessing. Account actions such as sign-ins and saves are also added to the anonymous daily totals above, without your username.</li>
 <li>Final folio PDFs are never uploaded or stored, with or without an account.</li>
 <li>"Delete my account" removes your account and everything saved in it from our server straight away. Signing out removes the key from your device.</li>
 </ul>
@@ -69,5 +77,6 @@ p,li{color:var(--ink)}.mute{color:var(--mute)}a{color:var(--sea)}
 <h2>Contact</h2>
 <p>Questions: <span id="contact">[contact email to be added before publishing]</span></p>
 </main>
+<script type="module" src="src/pv.js"></script>
 </body>
 </html>

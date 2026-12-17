@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Admin dashboard | Sail Star Counter</title>
+<meta name="theme-color" content="#003B70">
+<link rel="icon" type="image/svg+xml" href="brand/mark.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png">
+<link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
+<link rel="preload" href="fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="web.css">
+</head>
+<body class="guide-page admin-page">
+<nav class="nav" aria-label="Sail Star Counter">
+  <div class="navin wrap">
+    <a class="brand" href="./" aria-label="Sail Star Counter home">
+      <img src="brand/mark.svg" alt="" width="42" height="42"><span><strong>sail star <i>counter</i></strong><svg class="brand-wave" viewBox="0 0 250 10" aria-hidden="true" focusable="false"><path d="M2 6q12-6 24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0t24 0"/></svg><small>Carnival Rewards planner, unofficial</small></span>
+    </a>
+    <div class="acts"><a class="btn red" href="./">Open the calculator</a></div>
+  </div>
+</nav>
+
+<main class="admin wrap" id="admin">
+  <div class="adm-head">
+    <div><h1>Admin dashboard</h1><p class="amute" id="admWhen">Loading…</p></div>
+    <div class="adm-range" role="group" aria-label="Date range">
+      <button type="button" data-days="7">7 days</button><button type="button" data-days="30" aria-pressed="true">30 days</button><button type="button" data-days="90">90 days</button><button type="button" data-days="365">1 year</button>
+    </div>
+  </div>
+  <div id="admBody"><p class="amute">Loading…</p></div>
+  <p class="note adm-privacy">Counts and totals only. Visitors can't be identified (no cookies, no IP addresses), visitors with Global Privacy Control turned on aren't counted, and account plans stay encrypted, so not even this page can read them. Days are in UTC.</p>
+</main>
+<script type="module" src="src/admin.js"></script>
+</body>
+</html>

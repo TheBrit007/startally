@@ -622,3 +622,45 @@ body{background:var(--bg)}
 .foot-in .brand-wave{width:122px}
 .note.pricenote{margin:0 0 14px;padding:10px 12px;border-left:3px solid #E0A100;background:#FFF8E6;border-radius:0 6px 6px 0;color:#4a3b12;font-size:.88rem;line-height:1.45}
 .note.pricenote b{color:#3a2c00}
+/* admin dashboard */
+.admin{max-width:1200px;margin:0 auto;padding:30px 24px 50px}
+.admin a.btn{text-decoration:none}
+.adm-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.adm-head h1{font-family:var(--head);color:var(--navy);margin:0;font-size:2rem}
+.adm-head .amute{margin:4px 0 0}
+.amute{color:var(--mute);font-size:.9rem}
+.adm-range{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.adm-range button{font:inherit;font-size:.88rem;border:0;background:none;padding:8px 14px;cursor:pointer;color:var(--ink)}
+.adm-range button+button{border-left:1px solid var(--line)}
+.adm-range button[aria-pressed="true"]{background:var(--navy);color:#fff}
+.adm-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:14px}
+.adm-tile{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.adm-tile span{display:block;font-size:.82rem;color:var(--mute)}
+.adm-tile b{display:block;font-family:var(--head);font-size:1.8rem;color:var(--navy);line-height:1.2;margin-top:2px}
+.adm-tile small{display:block;font-size:.8rem;color:var(--mute);margin-top:2px}
+.adm-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:14px}
+.adm-card h2{font-family:var(--head);font-size:1.05rem;color:var(--navy);margin:0 0 8px}
+.adm-card .amute{margin:-4px 0 8px;font-size:.84rem}
+.adm-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-bottom:0}
+.adm-grid .adm-card{margin-bottom:0}
+.adm-grid{margin-bottom:14px}
+.adm-t{width:100%;border-collapse:collapse;font-size:.9rem}
+.adm-t td,.adm-t th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:left;position:relative}
+.adm-t tr:last-child td{border-bottom:0}
+.adm-t .num{text-align:right;width:1%;white-space:nowrap;padding-left:14px;font-variant-numeric:tabular-nums}
+.adm-t .lb{position:absolute;left:4px;bottom:2px;height:3px;border-radius:2px;background:#1A7DB8;opacity:.55;max-width:calc(100% - 8px)}
+.chartbox{position:relative}
+.chartbox svg{display:block;max-width:100%;height:auto;overflow:visible}
+.chartbox text{font-size:11px;fill:var(--mute);font-family:var(--font)}
+.chartbox .g{stroke:var(--line);stroke-width:1}
+.chartbox .bar path{fill:#1A7DB8}
+.chartbox .bar .hit{fill:transparent}
+.chartbox .bar.on path{fill:#0A4F8F}
+.chartbox .bar.on .hit{fill:rgba(26,125,184,.08)}
+.chartbox .adm-tip{position:absolute;top:0;transform:translateX(-50%);background:#14212e;color:#fff;font-size:.82rem;line-height:1.35;padding:6px 10px;border-radius:6px;pointer-events:none;white-space:nowrap}
+.chartbox .adm-tip span{color:#c9d4df}
+.adm-chart .amore{margin-top:8px}
+.adm-msg{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px 24px}
+.adm-msg p{margin:0 0 14px}
+.adm-privacy{margin-top:18px;font-size:.84rem;color:var(--mute)}
+.aadmin{margin:4px 0 10px}
