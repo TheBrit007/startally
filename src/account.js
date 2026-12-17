@@ -171,7 +171,7 @@ export function initAccount(hooks) {
         <p class="amute">Accounts are optional. The calculator works the same without one.</p>
         ${field('aUser', 'Username', 'text', 'autocomplete="username" autocapitalize="none" spellcheck="false"')}
         ${field('aPass', 'Password', 'password', 'autocomplete="current-password"')}
-        <label class="check"><input type="checkbox" id="aKeep" checked> Stay signed in on this device</label>
+        <label class="check"><input type="checkbox" id="aKeep" checked><span>Stay signed in on this device</span></label>
         ${err}
         <div class="aact"><button class="btn red" data-a="signin">Sign in</button><button class="btn link" data-v="signup">Create an account</button><button class="btn link" data-v="recover">Forgot your password?</button></div>`;
       case 'signup': return `
@@ -185,7 +185,7 @@ export function initAccount(hooks) {
         ${field('aUser', 'Username', 'text', 'autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="32"')}
         ${field('aPass', `Password (at least ${MIN_PASSWORD} characters)`, 'password', 'autocomplete="new-password"')}
         ${field('aPass2', 'Password again', 'password', 'autocomplete="new-password"')}
-        <label class="check"><input type="checkbox" id="aKeep" checked> Stay signed in on this device</label>
+        <label class="check"><input type="checkbox" id="aKeep" checked><span>Stay signed in on this device</span></label>
         ${err}
         <div class="aact"><button class="btn red" data-a="signup">Create account</button><button class="btn link" data-v="signin">I already have one</button></div>`;
       case 'code': return `
@@ -193,7 +193,7 @@ export function initAccount(hooks) {
         <p>Because we can't read your data, we can't reset your password for you either. This code is the only way back in if you forget it. Keep it somewhere safe, like a password manager.</p>
         <p class="acode" id="aCode">${esc(pendingCode)}</p>
         <div class="aact"><button class="btn outline sm" data-a="copycode">Copy</button><button class="btn outline sm" data-a="savecode">Download as a text file</button></div>
-        <label class="check"><input type="checkbox" id="aSaved"> I've saved my recovery code</label>
+        <label class="check"><input type="checkbox" id="aSaved"><span>I've saved my recovery code</span></label>
         ${err}
         <div class="aact"><button class="btn red" data-a="codedone">Done</button></div>`;
       case 'recover': return `
