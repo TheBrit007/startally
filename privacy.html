@@ -19,15 +19,15 @@ p,li{color:var(--ink)}.mute{color:var(--mute)}a{color:var(--sea)}
 <main>
 <p><a href="./">Back to the planner</a></p>
 <h1>Privacy policy</h1>
-<p class="mute">Sail Star Counter (this website, sailstarcounter.com) and its Android app, StarTally. Effective December 16, 2026.</p>
+<p class="mute">Sail Star Counter (this website, sailstarcounter.com) and its Android app, StarTally. Effective December 17, 2026.</p>
 
 <h2>Summary</h2>
-<p>Neither the website nor the app collects, share or sell any personal data. Everything you type stays on your device unless you choose to share a link or picture yourself.</p>
+<p>Neither the website nor the app sells or shares any personal data. Everything you type stays on your device unless you choose to share a link or picture yourself, or you create an optional account on the website. Account data is encrypted on your device before it is sent, so we cannot read it.</p>
 
 <h2>What happens to your numbers</h2>
 <ul>
 <li>The amounts you enter (fares, spending, casino points, days sailed, card spending) are calculated on your device and are never sent to us or anyone else.</li>
-<li>There are no accounts, no sign-in, no analytics, no advertising, no cookies and no crash reporting.</li>
+<li>There are no analytics, no advertising, no tracking cookies and no crash reporting. Accounts are optional and only on the website (see below).</li>
 <li>Your account figures (Stars this window, Points balance, days sailed) and your planned cruises are saved in your browser's or app's own storage on your device, so you don't have to enter them again. "Forget saved figures" deletes them, as does clearing your browser's site data or uninstalling the app.</li>
 <li>Neither ever asks for your Carnival password and never signs in to Carnival for you.</li>
 </ul>
@@ -40,14 +40,25 @@ p,li{color:var(--ink)}.mute{color:var(--mute)}a{color:var(--sea)}
 <li>"Upload folio PDF" reads your Carnival final folio inside your browser. The file is not uploaded or kept, and guest names on it are only shown to you while you choose whose charges are yours; only the dollar amounts are saved in your plan.</li>
 </ul>
 
+<h2>Optional accounts (website only)</h2>
+<ul>
+<li>You can use everything without an account. If you make one, you choose a username and password. We do not ask for an email address, a real name or any Carnival details.</li>
+<li>Before your plan and your "My cruises" log leave your browser, they are encrypted with AES-256-GCM using a key made from your password (PBKDF2-SHA256, 600,000 rounds). Our server stores only that encrypted copy, so neither we nor our host can read your cruises, amounts or notes.</li>
+<li>Your password is never sent to us. Your browser sends a separate key derived from it, which we store only as an Argon2id hash. Connections use HTTPS.</li>
+<li>When you sign up you get a recovery code. Because we cannot read your data, we cannot reset your password: only the recovery code can. If you lose both, the account cannot be recovered.</li>
+<li>We store: your username, the hashes described above, your encrypted data, and when it was created and last saved. Signing in sets one cookie that keeps you signed in for up to 30 days. Failed sign-in attempts are counted briefly to block password guessing.</li>
+<li>Final folio PDFs are never uploaded or stored, with or without an account.</li>
+<li>"Delete my account" removes your account and everything saved in it from our server straight away. Signing out removes the key from your device.</li>
+</ul>
+
 <h2>Hosting</h2>
-<p>The web app is a set of static files. Hostinger, which serves them, receives the standard information any website receives when a page loads, such as your IP address and browser type, under its own privacy policy. Because the plan is in the part of the address after "?", it is also sent to the host when the page loads, like any web address; Sail Star Counter itself does not record or use it.</p>
+<p>The web app is mostly static files, plus a small account service for people who sign up. Hostinger, which serves them, receives the standard information any website receives when a page loads, such as your IP address and browser type, under its own privacy policy. Because the plan is in the part of the address after "?", it is also sent to the host when the page loads, like any web address; Sail Star Counter itself does not record or use it.</p>
 
 <h2>Permissions</h2>
 <p>The Android app asks for no device permissions and makes no network requests.</p>
 
 <h2>Children</h2>
-<p>Neither the website nor the app collects data from anyone, including children.</p>
+<p>Neither the website nor the app is aimed at children, and the optional account asks for no personal details.</p>
 
 <h2>Not affiliated with Carnival</h2>
 <p>Sail Star Counter and StarTally are independent, unofficial estimators. They are not affiliated with, endorsed by or sponsored by Carnival Cruise Line or Carnival Corporation. Carnival and Carnival Rewards are trademarks of their owners.</p>

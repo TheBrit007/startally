@@ -148,6 +148,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/favicon.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preload" as="image" href="img/ship-1200.webp" type="image/webp" imagesrcset="img/ship-700.webp 700w, img/ship-1200.webp 1200w, img/ship-2000.webp 2000w" imagesizes="100vw">
 <link rel="preload" href="fonts/plus-jakarta-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="web.css">
@@ -163,6 +164,7 @@
     </a>
     <div class="acts">
       <button class="btn outline" id="installApp" type="button" hidden>Install app</button>
+      <button class="btn outline acct-btn" id="acctBtn" type="button">Sign in</button>
       <button class="btn outline" id="cardBtnTop" type="button">Download summary card</button>
       <button class="btn red" id="shareBtnTop" type="button">Copy shareable link</button>
     </div>
@@ -170,38 +172,18 @@
 </nav>
 
 <header class="hero">
+  <picture class="hero-photo">
+    <source type="image/webp" srcset="img/ship-700.webp 700w, img/ship-1200.webp 1200w, img/ship-2000.webp 2000w" sizes="100vw">
+    <img src="img/ship-1200.jpg" srcset="img/ship-700.jpg 700w, img/ship-1200.jpg 1200w, img/ship-2000.jpg 2000w" sizes="100vw" alt="A large white cruise ship at sea in the late afternoon" width="2000" height="1125" fetchpriority="high">
+  </picture>
   <div class="hero-in wrap">
     <div class="hero-copy">
-      <p class="kicker">Carnival Rewards · Sep 1, 2026 – Dec 31, 2028</p>
       <h1>Plan your way to <em>Diamond</em>.</h1>
-      <p class="lead">Add the cruises you have booked and the ones you are dreaming about. Sail Star Counter counts your Stars and Points sailing by sailing and shows which cruise moves you up a tier.</p>
-      <div class="hero-folio"><button class="btn red" type="button" data-folio><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 18v-6M9.5 14.5 12 12l2.5 2.5"/></svg>Upload your final folio (PDF)</button><span>Already sailed? It reads your Sail &amp; Sign statement and fills in the cruise for you, on your device.</span></div>
-      <ul class="ports" aria-label="Tier thresholds">
-        <li class="p-red"><b>Red</b>0 Stars</li>
-        <li class="p-gold"><b>Gold</b>10,000</li>
-        <li class="p-plat"><b>Platinum</b>50,000</li>
-        <li class="p-dia"><b>Diamond</b>100,000</li>
-      </ul>
+      <p class="lead">Add the cruises you've booked and the ones you're dreaming about. We'll count the Stars and Points each one earns, and show you which sailing gets you to the next tier.</p>
+      <div class="hero-folio"><button class="btn red" type="button" data-folio><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 18v-6M9.5 14.5 12 12l2.5 2.5"/></svg>Upload your final folio (PDF)</button><a class="btn ghost" href="#builder">Start a plan</a></div>
+      <p class="tierline">Within the Sep 1, 2026 – Dec 31, 2028 window: <b>Gold</b> 10,000 Stars · <b>Platinum</b> 50,000 · <b>Diamond</b> 100,000</p>
+      <p class="hero-note">Already sailed? Upload the final folio PDF from your Sail &amp; Sign account. It's read on your device and never uploaded.</p>
     </div>
-    <svg class="hero-art" viewBox="0 0 560 260" aria-hidden="true">
-      <circle cx="430" cy="92" r="58" fill="#FFD166"/>
-      <circle cx="430" cy="92" r="78" fill="#FFD166" opacity=".18"/>
-      <g fill="#fff" opacity=".9"><ellipse cx="120" cy="64" rx="46" ry="14"/><ellipse cx="150" cy="54" rx="30" ry="14"/><ellipse cx="300" cy="40" rx="34" ry="10"/></g>
-      <g class="ship">
-        <path d="M60 178 L500 178 L470 214 L96 214 Z" fill="#003B70"/>
-        <path d="M66 178 L496 178 L490 188 L72 188 Z" fill="#E31837"/>
-        <path d="M110 178 V150 H460 L482 178 Z" fill="#fff"/>
-        <path d="M140 150 V126 H420 L440 150 Z" fill="#fff"/>
-        <path d="M175 126 V108 H380 L396 126 Z" fill="#fff"/>
-        <path d="M300 108 L304 78 H344 L348 108 Z" fill="#003B70"/><rect x="303" y="84" width="42" height="7" fill="#E31837"/>
-        <g fill="#003B70" opacity=".8"><circle cx="130" cy="164" r="4"/><circle cx="152" cy="164" r="4"/><circle cx="174" cy="164" r="4"/><circle cx="196" cy="164" r="4"/><circle cx="218" cy="164" r="4"/><circle cx="240" cy="164" r="4"/><circle cx="262" cy="164" r="4"/><circle cx="284" cy="164" r="4"/><circle cx="306" cy="164" r="4"/><circle cx="328" cy="164" r="4"/><circle cx="350" cy="164" r="4"/><circle cx="372" cy="164" r="4"/><circle cx="394" cy="164" r="4"/><circle cx="416" cy="164" r="4"/><circle cx="438" cy="164" r="4"/><rect x="156" y="134" width="14" height="7" rx="3"/><rect x="178" y="134" width="14" height="7" rx="3"/><rect x="200" y="134" width="14" height="7" rx="3"/><rect x="222" y="134" width="14" height="7" rx="3"/><rect x="244" y="134" width="14" height="7" rx="3"/><rect x="266" y="134" width="14" height="7" rx="3"/><rect x="288" y="134" width="14" height="7" rx="3"/><rect x="310" y="134" width="14" height="7" rx="3"/><rect x="332" y="134" width="14" height="7" rx="3"/><rect x="354" y="134" width="14" height="7" rx="3"/><rect x="376" y="134" width="14" height="7" rx="3"/><rect x="398" y="134" width="14" height="7" rx="3"/></g>
-      </g>
-      
-      <g fill="none" stroke="#00A3E0" stroke-linecap="round" stroke-width="3">
-        <path d="M20 222 q22 -8 44 0 t44 0 t44 0 t44 0 t44 0 t44 0 t44 0 t44 0 t44 0 t44 0 t44 0 t44 0" opacity=".7"/>
-        <path d="M60 240 q22 -8 44 0 t44 0 t44 0 t44 0 t44 0 t44 0 t44 0 t44 0 t44 0 t44 0 t44 0" opacity=".4"/>
-      </g>
-    </svg>
   </div>
 </header>
 
@@ -369,10 +351,11 @@
   <div class="wrap foot-in">
     <div class="brand"><img src="icons/icon-192.png" alt="" width="30" height="30"><span><strong>Sail Star Counter</strong><small>Unofficial Carnival Rewards planner</small></span></div>
     <p><b>Sail Star Counter is unofficial.</b> It is not affiliated with, endorsed by or sponsored by Carnival Cruise Line or Carnival Corporation. Carnival and Carnival Rewards are trademarks of their owners. Estimates only; Carnival's posted totals are final.</p>
-    <p>Everything is calculated in your browser. Nothing you type is sent anywhere unless you copy a link and share it yourself. <a href="carnival-rewards-guide.html">Carnival Rewards guide</a> · <a href="privacy.html">Privacy policy</a></p>
+    <p>Everything is calculated in your browser. Nothing you type is sent anywhere unless you share a link yourself or sign in to the optional, encrypted account. <a href="carnival-rewards-guide.html">Carnival Rewards guide</a> · <a href="privacy.html">Privacy policy</a></p>
   </div>
 </footer>
 
+<dialog id="acctDlg" class="dlg" aria-label="Your account"></dialog>
 <dialog id="folioDlg" class="dlg" aria-label="Final folio"></dialog>
 <input type="file" id="folioFile" accept="application/pdf,.pdf" hidden>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>

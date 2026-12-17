@@ -8,6 +8,7 @@ import { WEB, blankTrip, monthsLeft, planWindow } from './planner.js';
 import { decodeState, encodeState, normalizeState, normalizeTrip } from './share.js';
 import { downloadSummaryCard } from './summary.js';
 import { matchShip, pageLines, parseFolio, summarizeFolio, tidyName } from './folio.js';
+import { initAccount } from './account.js';
 
 const $ = (id) => document.getElementById(id);
 const fmt = (x) => Math.round(x).toLocaleString('en-US');
@@ -30,6 +31,7 @@ const store = (() => { try { return window.localStorage; } catch { return null; 
 let S;
 let sel = 0;
 let viewingShared = false;
+let acct = null;
 let plan = null;
 const filters = { pre: '', onboard: '' };
 
@@ -72,6 +74,7 @@ function persist({ account = false } = {}) {
     }
     const url = `${location.pathname}?s=${encodeState(S, { includeAccount: viewingShared })}`;
     history.replaceState(null, '', url);
+    if (!viewingShared) acct?.changed();
   }, 200);
 }
 
@@ -627,7 +630,8 @@ function applyFolio() {
   });
   persist();
   update({ editor: true });
-  toast(s.casino ? 'Filled in from your folio. Add your casino points under Casino play.' : 'Filled in from your folio.', {
+  const logged = acct?.logTrip();
+  toast((s.casino ? 'Filled in from your folio. Add your casino points under Casino play.' : 'Filled in from your folio.') + (logged ? ' Saved to My cruises.' : ''), {
     label: 'Undo', run: () => { S.trips = before.trips; sel = before.sel; persist(); update({ editor: true }); },
   });
 }
@@ -787,3 +791,32 @@ renderToday();
 renderCard();
 update({ editor: true });
 persist();
+
+// Optional encrypted account (see account.js). The plan on screen is what gets saved.
+acct = initAccount({
+  getPlan: () => JSON.parse(JSON.stringify(S)),
+  setPlan: (p) => {
+    S = normalizeState(p);
+    sel = 0; viewingShared = false;
+    $('sharedBanner').hidden = true;
+    if (store) saveProfile(store, S.account);
+    renderToday(); update({ editor: true }); persist();
+  },
+  selected: () => sel,
+  tripInfo: (i) => {
+    const t = S.trips[i];
+    if (!t) return null;
+    const st = plan.steps.find((x) => x.index === i);
+    return {
+      trip: JSON.parse(JSON.stringify(t)), stars: st?.result?.stars ?? st?.stars ?? 0, points: st?.result?.points ?? st?.points ?? 0,
+      shipName: (CONFIG.ships || []).find((x) => x.id === t.ship)?.name || '',
+    };
+  },
+  addTrip: (t) => {
+    if (S.trips.length >= WEB.maxTrips) { toast(`A plan holds up to ${WEB.maxTrips} cruises. Remove one first.`); return; }
+    S.trips.push(normalizeTrip(t, S.trips.length + 1));
+    sel = S.trips.length - 1;
+    persist(); update({ editor: true });
+  },
+  toast,
+});
