@@ -44,6 +44,7 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
+  if (new URL(req.url).pathname.startsWith('/api/')) return; // account requests always go to the server
   e.respondWith(caches.open(VERSION).then(async (cache) => {
     const cached = () => cache.match(req, { ignoreSearch: true });
     const net = fetch(req, { cache: 'no-cache' }).then((res) => {
