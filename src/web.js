@@ -208,10 +208,11 @@ function linesHtml(when) {
   const lines = rows.map(({ p, i }) => {
     const it = purchaseItem(p.item) || purchaseItem('other');
     const note = it.earns === 'yes' ? (it.note || '') : STATUS[it.earns] + it.reason;
-    const price = typicalPrice(it.id, t.days, t.ship, p.when).text;
-    return `<li class="pl ${it.earns === 'yes' ? '' : it.earns}"><div><b>${esc(it.name)}</b>${note ? `<small>${esc(note)}</small>` : ''}${price ? `<small>${esc(price)}</small>` : ''}</div>`
-      + `<span class="cur">$<input data-item="${i}" inputmode="decimal" value="${p.amount || ''}" aria-label="${esc(it.name)} amount"></span>`
-      + `<button type="button" class="rm" data-rm="${i}" aria-label="Remove ${esc(it.name)}">&times;</button></li>`;
+    const name = p.label || it.name;
+    const price = p.label ? 'From your final folio' : typicalPrice(it.id, t.days, t.ship, p.when).text;
+    return `<li class="pl ${it.earns === 'yes' ? '' : it.earns}${p.label ? ' fromfolio' : ''}"><div><b>${esc(name)}</b>${note && !p.label ? `<small>${esc(note)}</small>` : ''}${price ? `<small>${esc(price)}</small>` : ''}</div>`
+      + `<span class="cur">$<input data-item="${i}" inputmode="decimal" value="${p.amount || ''}" aria-label="${esc(name)} amount"></span>`
+      + `<button type="button" class="rm" data-rm="${i}" aria-label="Remove ${esc(name)}">&times;</button></li>`;
   }).join('');
   return (lines ? `<ul class="plines">${lines}</ul>` : '<p class="empty">Nothing added yet.</p>')
     + `<div class="padd" data-when="${when}"><input class="psearch" type="search" placeholder="Search: massage, steakhouse, Wi-Fi…" aria-label="Search purchases" value="${esc(filters[when])}">`
@@ -544,7 +545,7 @@ function renderFolio() {
   const shipName = (CONFIG.ships || []).find((x) => x.id === shipId)?.name || tidyName(parsed.ship);
   const cur = S.trips[sel];
   if (folio.target === 'auto') folio.target = tripHasData(cur) && S.trips.length < WEB.maxTrips ? 'new' : 'this';
-  const onboardItems = cur.items.filter((p) => p.when === 'onboard').length;
+  const onboardItems = cur.items.filter((p) => p.when === 'onboard').length + (cur.onboard ? 1 : 0);
   const r = calculate({
     onboard: s.onboard + (countSC ? s.onboardSC : 0), onboardCredit: s.onboardCredit, gratuities: s.gratuities,
     purchases: s.presale.map((p) => ({ item: p.item, when: 'pre', amount: p.amount })), countServiceCharge: countSC,
@@ -571,9 +572,9 @@ function renderFolio() {
     ${parsed.guests.map((g) => `<label class="check"><input type="checkbox" data-fg="${esc(g.folio)}"${pick.has(g.folio) ? ' checked' : ''}><span><b>${esc(g.name || `Folio ${g.folio}`)}</b><small>Folio ${esc(g.folio)}${g.responsible ? ' · responsible party' : ''} · ${usd2(byFolio(g.folio))} charged</small></span></label>`).join('')}
   </fieldset>` : ''}
   <table class="fd-tab"><thead><tr><th>From your folio</th><th>Amount</th><th>Goes to</th></tr></thead><tbody>
-    ${row('Onboard purchases that earn', usd2(s.onboard), 'Other onboard charges')}
+    ${row('Onboard purchases that earn', usd2(s.onboard), `${s.items.length} line${s.items.length === 1 ? '' : 's'} by place, under Onboard Sail &amp; Sign charges`)}
     ${s.onboardSC ? row(`${Math.round(CONFIG.serviceCharge.rate * 100)}% service charge inside those prices`, usd2(s.onboardSC), countSC ? 'Counted (your setting is on)' : 'Not counted (your setting is off)', countSC ? '' : 'no') : ''}
-    ${s.onboardCredit ? row('Onboard credit used', `−${usd2(s.onboardCredit)}`, 'Covered by onboard credit', 'no') : ''}
+    ${s.onboardCredit + s.spareCredit ? row('Onboard credit and refunds', `−${usd2(s.onboardCredit + s.spareCredit)}`, 'Covered by onboard credit', 'no') : ''}
     ${s.gratuities ? row('Gratuities', usd2(s.gratuities), 'Gratuities for you') : ''}
     ${s.presale.map((p) => row(`Booked before sailing: ${esc(p.desc.replace(/\s*PRE-?SALE CREDIT/i, '').toLowerCase())}`, usd2(p.amount), 'Pre-cruise purchases')).join('')}
     ${s.casino ? row('Casino charges', usd2(s.casino), 'Do not earn. Add the casino points you earned under Casino play.', 'no') : ''}
@@ -587,7 +588,7 @@ function renderFolio() {
     <label class="check"><input type="radio" name="fdTarget" value="this"${folio.target === 'this' ? ' checked' : ''}><span><b>This cruise</b><small>${esc(cur.name)}</small></span></label>
     <label class="check"><input type="radio" name="fdTarget" value="new"${folio.target === 'new' ? ' checked' : ''}${S.trips.length >= WEB.maxTrips ? ' disabled' : ''}><span><b>A new cruise</b><small>Added to your plan</small></span></label>
     <label class="check"><input type="checkbox" id="fdDetails" checked><span><b>Set the ship, date, nights and guests</b><small>${esc([shipName, parsed.sailDate && longDate(parsed.sailDate), parsed.nights && `${parsed.nights} nights`, `${parsed.guests.length} in the cabin, ${pick.size || 1} yours`].filter(Boolean).join(' · '))}</small></span></label>
-    ${onboardItems && folio.target === 'this' ? `<label class="check"><input type="checkbox" id="fdReplace" checked><span><b>Remove this cruise's estimated onboard items</b><small>${onboardItems} item${onboardItems > 1 ? 's' : ''}: the folio has the real charges</small></span></label>` : ''}
+    ${onboardItems && folio.target === 'this' ? `<label class="check"><input type="checkbox" id="fdReplace" checked><span><b>Remove this cruise's estimated onboard items</b><small>${onboardItems} estimate${onboardItems > 1 ? 's' : ''} (onboard items and other onboard charges): the folio has the real charges</small></span></label>` : ''}
   </fieldset>
   <p class="note">The folio does not show your cruise fare. Type it in under Cruise fare and cabin.</p>
   <footer class="fd-foot"><button class="btn outline" value="cancel">Cancel</button><button class="btn red" value="apply" id="fdApply"${pick.size ? '' : ' disabled'}>Fill in from folio</button></footer>
@@ -613,10 +614,12 @@ function applyFolio() {
     t.guestsTotal = Math.min(8, Math.max(1, parsed.guests.length));
     t.guestsYours = Math.min(t.guestsTotal, Math.max(1, pick.size));
   }
-  if ($('fdReplace')?.checked) t.items = t.items.filter((p) => p.when !== 'onboard');
-  t.onboard = s.onboard;
+  // Lines from an earlier import of a folio are always replaced, so importing twice never doubles up.
+  t.items = t.items.filter((p) => !p.label && !($('fdReplace')?.checked && p.when === 'onboard'));
+  if ($('fdReplace')?.checked || folio.target === 'new') t.onboard = 0;
+  s.items.forEach((x) => { if (t.items.length < WEB.maxItemsPerTrip) t.items.push({ item: 'other', when: 'onboard', amount: x.amount, label: x.label }); });
   t.onboardSC = s.onboardSC;
-  t.onboardCredit = s.onboardCredit;
+  t.onboardCredit = Math.round((s.onboardCredit + s.spareCredit) * 100) / 100;
   t.folioNoEarn = Math.round((s.casino + s.noEarn) * 100) / 100;
   if (s.gratuities) t.gratuities = s.gratuities;
   s.presale.forEach((p) => {

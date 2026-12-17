@@ -115,28 +115,41 @@ const LABEL = {
  * Sort the chosen folios' lines into the planner's boxes. Amounts in dollars.
  * `folios` is a list of folio numbers whose purchases are the member's.
  */
-export function summarizeFolio(parsed, folios, { serviceRate = 0.2 } = {}) {
+export function summarizeFolio(parsed, folios, { serviceRate = 0.2, maxItems = 60 } = {}) {
   const mine = new Set(folios);
   const c = { onboard: 0, sc: 0, refunds: 0, obc: 0, gratuities: 0, casino: 0, noEarn: 0, presale: [] };
   const lines = [];
+  // Onboard purchases are listed by place (one line per outlet), so the cruise shows what was bought.
+  const groups = new Map();
+  const group = (desc) => {
+    const key = groupKey(desc);
+    if (!groups.has(key)) groups.set(key, { key, label: key === 'TIP' ? 'Extra tips' : prettyLabel(desc.replace(/\s*PRE-?SALE CREDIT$/i, '')), charge: 0, credit: 0, sc: 0, n: 0 });
+    return groups.get(key);
+  };
   for (const r of parsed.rows) {
     if (!mine.has(r.folio) || (!r.charge && !r.credit)) continue;
     let kind = classify(r.desc);
     let sc = 0;
     if (kind === 'onboard' || kind === 'tip') {
       c.onboard += r.charge;
-      if (kind === 'onboard') { sc = serviceChargePart(r.desc, r.charge, serviceRate); c.sc += sc; }
-      if (r.credit) { c.refunds += r.credit; if (!r.charge) kind = 'refund'; }
+      const g = group(kind === 'tip' ? 'TIPS' : r.desc);
+      g.charge += r.charge; g.n += 1;
+      if (kind === 'onboard') { sc = serviceChargePart(r.desc, r.charge, serviceRate); c.sc += sc; g.sc += sc; }
+      if (r.credit) { c.refunds += r.credit; g.credit += r.credit; if (!r.charge) kind = 'refund'; }
     } else if (kind === 'gratuity') {
       // Prepaid gratuities show as a charge and a matching credit: what was paid is the charge.
       c.gratuities += r.charge;
     } else if (kind === 'presale') {
+      // Paid before sailing: the onboard charge it cancels is not an onboard purchase.
       c.refunds += r.credit;
       c.onboard += r.charge;
+      const g = group(r.desc);
+      g.charge += r.charge; g.credit += r.credit;
       if (r.credit) c.presale.push({ item: /EXCURSION|TOUR/i.test(r.desc) ? 'excursion' : 'other', amount: r.credit / 100, desc: r.desc });
     } else if (kind === 'obc') {
       c.obc += r.credit;
       c.onboard += r.charge;
+      if (r.charge) { const g = group(r.desc); g.charge += r.charge; g.n += 1; }
     } else if (kind === 'casino') {
       c.casino += r.charge - r.credit;
     } else if (kind === 'noearn') {
@@ -144,6 +157,24 @@ export function summarizeFolio(parsed, folios, { serviceRate = 0.2 } = {}) {
     }
     lines.push({ ...r, kind, label: LABEL[kind], sc });
   }
+  // Each place's net spend, before the service charge inside its prices. A credit bigger than the
+  // place's charges (a refund for something not on this folio) is treated like onboard credit.
+  let spare = 0;
+  let items = [];
+  for (const g of groups.values()) {
+    const net = g.charge - g.credit;
+    if (net <= 0) { spare += -net; continue; }
+    const sc = Math.min(g.sc, net);
+    items.push({ label: g.label.slice(0, 40), amount: (net - sc) / 100, sc: sc / 100, count: g.n });
+  }
+  items.sort((x, y) => y.amount + y.sc - x.amount - x.sc);
+  if (items.length > maxItems) {
+    const rest = items.slice(maxItems - 1);
+    items = items.slice(0, maxItems - 1);
+    items.push({ label: 'Other folio purchases', amount: rest.reduce((t, x) => t + x.amount, 0), sc: rest.reduce((t, x) => t + x.sc, 0), count: rest.reduce((t, x) => t + x.count, 0) });
+  }
+  const r2 = (v) => Math.round(v * 100) / 100;
+  items = items.map((x) => ({ ...x, amount: r2(x.amount), sc: r2(x.sc) }));
   const onboardCents = Math.max(0, c.onboard - c.sc - c.refunds);
   const scCents = Math.max(0, Math.min(c.sc, c.onboard - c.refunds));
   const d = (v) => Math.round(Math.max(0, v)) / 100;
@@ -151,12 +182,37 @@ export function summarizeFolio(parsed, folios, { serviceRate = 0.2 } = {}) {
     onboard: d(onboardCents),
     onboardSC: d(scCents),
     onboardCredit: d(c.obc),
+    spareCredit: d(spare),
     gratuities: d(c.gratuities),
     casino: d(c.casino),
     noEarn: d(c.noEarn),
     presale: c.presale,
+    items,
     lines,
   };
+}
+
+// Carnival's short folio names, written out.
+const PRETTY = [
+  [/^GUYS? PIG (AND |& )?ANCHOR.*/i, "Guy's Pig & Anchor Smokehouse"], [/\bSRVC\b/gi, 'Service'], [/^SKY ?ZONE$/i, 'Sky Zone'],
+  [/^JI ?JI\b.*/i, 'JiJi Asian Kitchen'], [/^INTERNET$/i, 'Internet (Wi-Fi)'], [/^CHAT PLAN$/i, 'HUB App chat plan'],
+  [/^ENTERTAINMENT$/i, 'Entertainment (shows, games)'], [/^SHORE EXCURSIONS?$/i, 'Shore excursions booked onboard'],
+];
+function prettyLabel(desc) {
+  let d = String(desc || '').trim();
+  for (const [re, to] of PRETTY) {
+    if (!re.test(d)) continue;
+    if (re.source.startsWith('^')) return to; // a whole name written out
+    d = d.replace(re, to);
+  }
+  return tidyName(d);
+}
+
+/** Lines from the same place share a key: "SHORE EXCURSIONS" and "SHORE EXCURSION PRESALE CREDIT" match. */
+export function groupKey(desc) {
+  return String(desc || '').toUpperCase()
+    .replace(/\b(PRE-?SALE|PRE-?PAID|PRE-?PURCHASE)\b|\bCREDIT\b|\bREFUND\b|\bADJUSTMENT\b|\bVOID\b/g, ' ')
+    .replace(/[^A-Z0-9 ]/g, ' ').split(/\s+/).filter(Boolean).map((w) => w.replace(/S$/, '')).join(' ');
 }
 
 /** Match the folio's ship name ("CARNIVAL PANORAMA") to a catalogue ship id. */

@@ -2,7 +2,7 @@
 // Each cruise goes through the shared single-cruise calculator (www/src/calc.js), in order, so the
 // Stars already earned this window and the days sailed carry forward from one cruise to the next.
 // The build step rewrites these imports to ../shared/ (see tools/build_web.mjs).
-import { CONFIG } from '../shared/config.js';
+import { CONFIG, purchaseItem } from '../shared/config.js';
 import { calculate, tierFor, windowFor } from '../shared/calc.js';
 
 const num = (v) => {
@@ -67,6 +67,17 @@ function tripInput(t, extra) {
   };
 }
 
+// Lines read from a folio are 'Something not listed' to the calculator; show them by their own name.
+function labelRows(t, r) {
+  const used = new Set();
+  (t.items || []).forEach((p) => {
+    if (!p.label) return;
+    const i = r.rows.findIndex((row, k) => !used.has(k) && row.spend !== null && Math.abs(row.spend - num(p.amount)) < 0.005
+      && row.label === (purchaseItem(p.item)?.name || ''));
+    if (i >= 0) { used.add(i); r.rows[i] = { ...r.rows[i], label: p.label, note: 'From your final folio' }; }
+  });
+}
+
 // Folio amounts the calculator has no input for, shown in the breakdown as not counted.
 function folioRows(t, r, countSC, cfg) {
   const sc = num(t.onboardSC);
@@ -102,6 +113,7 @@ function run(state, cardOn, today, cfg) {
       countServiceCharge: !!state.settings?.countServiceCharge,
     }), cfg);
     folioRows(t, r, !!state.settings?.countServiceCharge, cfg);
+    labelRows(t, r);
     const spendStars = r.spend * cfg.base.starsPerDollar;
     const spendPoints = r.spend * cfg.base.pointsPerDollar;
     const cardStars = cardOn ? r.spend * cfg.card.carnivalEligible.stars : 0;

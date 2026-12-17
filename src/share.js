@@ -46,7 +46,12 @@ export function normalizeTrip(raw, n = 1) {
     onboardSC: amount(r.onboardSC), folioNoEarn: amount(r.folioNoEarn),
     casinoEarned: amount(r.casinoEarned, 1e7), casinoRedeemed: amount(r.casinoRedeemed, 1e7),
     items: (Array.isArray(r.items) ? r.items : []).slice(0, WEB.maxItemsPerTrip)
-      .map((p) => ({ item: purchaseItem(p?.item) ? p.item : 'other', when: p?.when === 'pre' ? 'pre' : 'onboard', amount: amount(p?.amount) })),
+      .map((p) => {
+        const o = { item: purchaseItem(p?.item) ? p.item : 'other', when: p?.when === 'pre' ? 'pre' : 'onboard', amount: amount(p?.amount) };
+        const label = text(p?.label, 40).trim();
+        if (label) o.label = label; // a line read from a final folio, named after the place on it
+        return o;
+      }),
   };
 }
 
@@ -82,14 +87,14 @@ function compactTrip(t, i) {
     if (v === blank[long]) continue; // defaults are filled back in on decode
     o[short] = v === true ? 1 : v;
   }
-  if (t.items?.length) o.i = t.items.map((p) => [p.item, p.when === 'pre' ? 'p' : 'o', p.amount]);
+  if (t.items?.length) o.i = t.items.map((p) => (p.label ? [p.item, p.when === 'pre' ? 'p' : 'o', p.amount, p.label] : [p.item, p.when === 'pre' ? 'p' : 'o', p.amount]));
   return o;
 }
 
 function expandTrip(o) {
   const t = {};
   for (const [short, long] of Object.entries(TRIP_KEYS)) if (o && short in o) t[long] = o[short];
-  if (Array.isArray(o?.i)) t.items = o.i.map((p) => (Array.isArray(p) ? { item: p[0], when: p[1] === 'p' ? 'pre' : 'onboard', amount: p[2] } : null)).filter(Boolean);
+  if (Array.isArray(o?.i)) t.items = o.i.map((p) => (Array.isArray(p) ? { item: p[0], when: p[1] === 'p' ? 'pre' : 'onboard', amount: p[2], label: p[3] } : null)).filter(Boolean);
   return t;
 }
 
