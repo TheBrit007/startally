@@ -614,3 +614,9 @@ body{background:var(--bg)}
 .linklist a:hover b{text-decoration-color:currentColor}
 .linklist a span{color:var(--mute);font-size:.92rem;line-height:1.5}
 .linklist small{flex:none;font-size:.75rem;color:var(--mute);border:1px solid var(--line);border-radius:4px;padding:2px 7px;margin-top:2px}
+/* brand lockup: F1 mark + lowercase wordmark with a wave */
+.brand img{border-radius:0}
+.brand strong{font-size:1.42rem;letter-spacing:-.035em;color:#003B70;text-transform:none}
+.brand strong i{font-style:normal;font-weight:400;color:#33414f}
+.brand-wave{display:block;width:152px;height:7px;margin:2px 0 3px;fill:none;stroke:#00A3E0;stroke-width:2.6;stroke-linecap:round}
+.foot-in .brand-wave{width:122px}
